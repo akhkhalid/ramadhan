@@ -56,13 +56,25 @@ input[type=number],textarea{width:100%;padding:9px;border:1px solid var(--line);
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 th{font-family:system-ui,sans-serif;color:var(--pri)}
+select,input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+label.f{display:block;font:.85rem system-ui,sans-serif;color:var(--mut);margin:10px 0 3px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:14px 0}
+.dgrid button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:8px;padding:8px 0;cursor:pointer;font:.85rem system-ui,sans-serif}
+.dgrid button.on{outline:2px solid var(--acc)}
+.dgrid button.done{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.stars button{font-size:1.25rem;padding:4px 0}
+.stars button.off{opacity:.3;filter:grayscale(1)}
+tr.today td{background:var(--line)}
+.hasil{background:var(--bg);border:1px dashed var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font:.92rem system-ui,sans-serif}
+.hasil b{color:var(--pri)}
 footer{text-align:center;color:var(--mut);padding:40px 18px 30px;font-size:.88rem}
 .btn{background:var(--pri);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font:600 .92rem system-ui,sans-serif;margin-top:10px}
 </style>
 </head>
 <body>
 <nav>
-<a href="#keutamaan">Keutamaan</a><a href="#persiapan">Persiapan</a><a href="#timeline">Timeline</a><a href="#target">Target Ibadah</a><a href="#lailatulqadar">Lailatul Qadar</a><a href="#ampunan">Ampunan</a><a href="#doa">Doa</a><a href="#komitmen">Komitmen</a>
+<a href="#keutamaan">Keutamaan</a><a href="#persiapan">Persiapan</a><a href="#timeline">Timeline</a><a href="#target">Target Ibadah</a><a href="#imsakiyah">Imsakiyah</a><a href="#pelacak">Pelacak</a><a href="#zakat">Zakat</a><a href="#keluarga">Keluarga & Anak</a><a href="#lailatulqadar">Lailatul Qadar</a><a href="#ampunan">Ampunan</a><a href="#doa">Doa</a><a href="#komitmen">Komitmen</a>
 <button id="theme" aria-label="Ganti tema">◐</button>
 </nav>
 
@@ -139,6 +151,57 @@ footer{text-align:center;color:var(--mut);padding:40px 18px 30px;font-size:.88re
 <tr><td>Berbuka</td><td>Berdoa, kurma dan air, shalat Maghrib, makan secukupnya</td></tr>
 <tr><td>Malam</td><td>Isya & Tarawih berjamaah, tadarus, muhasabah sebelum tidur</td></tr>
 </table></div>
+</section>
+
+<section id="imsakiyah">
+<h2>Jadwal Imsakiyah Ramadhan 1448 H</h2>
+<p class="lead">Pilih kota Anda. Jadwal 30 hari dihitung otomatis sesuai koordinat kota.</p>
+<div class="card"><label class="f" for="city">Kota</label><select id="city"></select></div>
+<div class="wrap card" style="margin-top:12px;padding:6px"><table id="jt"></table></div>
+<p class="note" style="color:var(--mut)">Metode: kriteria Kemenag RI (Subuh 20°, Isya 18°, ihtiyath +2 menit, Imsak 10 menit sebelum Subuh), mulai 8 Februari 2027. Akurasi sekitar 1–3 menit. Selalu cocokkan dengan jadwal resmi Kemenag atau masjid setempat; awal Ramadhan mengikuti sidang isbat.</p>
+</section>
+
+<section id="pelacak">
+<h2>Pelacak Amalan Harian</h2>
+<p class="lead">Pilih hari lalu centang amalan. Hari yang lengkap berwarna hijau. Tersimpan di perangkat ini.</p>
+<div class="dgrid" id="dg"></div>
+<div class="card"><h3 id="dh"></h3><div class="chk" id="dl"></div></div>
+<div class="bar"><i id="dpb"></i></div>
+<div class="sans" id="dpt" style="font-size:.88rem;color:var(--mut)"></div>
+</section>
+
+<section id="zakat">
+<h2>Kalkulator Zakat</h2>
+<p class="lead">Perkiraan zakat fitrah, zakat maal, dan zakat penghasilan. Semua perhitungan berjalan di perangkat Anda.</p>
+<div class="row2">
+<div class="card"><h3>Zakat Fitrah</h3>
+<label class="f" for="zj">Jumlah jiwa yang ditanggung</label><input type="number" id="zj" min="1" value="4">
+<label class="f" for="zb">Harga beras konsumsi per kg (Rp)</label><input type="number" id="zb" min="0" value="15000">
+<div class="hasil" id="zf"></div></div>
+<div class="card"><h3>Zakat Maal & Penghasilan</h3>
+<label class="f" for="zg">Harga emas hari ini per gram (Rp)</label><input type="number" id="zg" min="0" placeholder="Isi harga emas terbaru">
+<label class="f" for="zh">Total harta: tabungan, deposito, emas, investasi, piutang lancar (Rp)</label><input type="number" id="zh" min="0" placeholder="0">
+<label class="f" for="zu">Utang jatuh tempo (Rp)</label><input type="number" id="zu" min="0" placeholder="0">
+<label class="f" for="zp">Penghasilan per bulan (Rp)</label><input type="number" id="zp" min="0" placeholder="0">
+<div class="hasil" id="zm"></div></div>
+</div>
+<p class="note" style="color:var(--mut)">Dasar: zakat fitrah 2,5 kg beras per jiwa; nisab zakat maal dan penghasilan setara 85 gram emas, tarif 2,5%. Zakat maal berlaku bila harta telah mencapai nisab dan haul (satu tahun). Ini hanya perkiraan, konsultasikan dengan BAZNAS, LAZ, atau amil setempat.</p>
+</section>
+
+<section id="keluarga">
+<h2>Ramadhan Bersama Keluarga & Anak</h2>
+<p class="lead">Ramadhan adalah madrasah keluarga. Jadikan anak mencintai Ramadhan, bukan sekadar menahan lapar.</p>
+<div class="grid">
+<div class="card"><h3>Usia 3–6 tahun</h3><p>Puasa bertahap setengah hari dengan hadiah kecil dan pujian. Kenalkan doa pendek, ikut ke masjid, dan berbagi takjil. Utamakan rasa senang.</p></div>
+<div class="card"><h3>Usia 7–12 tahun</h3><p>Latih puasa penuh bertahap, ajak tilawah bersama, hafalan surat pendek, dan libatkan menyiapkan sahur serta berbuka. Beri tanggung jawab kecil.</p></div>
+<div class="card"><h3>Remaja</h3><p>Ajak berdialog tentang makna puasa, beri peran (imam keluarga, panitia takjil, relawan masjid), dan batasi gawai bersama-sama.</p></div>
+<div class="card"><h3>Orang tua sebagai teladan</h3><p>Anak meniru yang dilihat. Tampakkan kesungguhan tilawah, shalat malam, sedekah, dan kesabaran, serta jaga emosi di siang hari.</p></div>
+</div>
+<h3 class="sans" style="margin-top:22px">Rutinitas Keluarga yang Dianjurkan</h3>
+<ul><li>Sahur bersama dengan 5–10 menit tausiyah atau tadarus ringan.</li><li>Tilawah keluarga setelah Maghrib atau Isya, bergiliran satu halaman.</li><li>Tarawih berjamaah; bagi anak kecil, ajak sebagian rakaat.</li><li>Pekan sedekah: pilih satu program keluarga (takjil, santunan, infak masjid).</li><li>Malam ganjil: bangunkan anak untuk berdoa dan makan sahur istimewa.</li><li>Evaluasi keluarga tiap Jumat: apa yang membaik, apa yang perlu dibenahi.</li></ul>
+<h3 class="sans" style="margin-top:22px">Papan Bintang Puasa Anak</h3>
+<div class="card"><label class="f" for="kn">Nama anak</label><input type="text" id="kn" placeholder="Tulis nama, lalu ketuk bintang tiap hari berpuasa">
+<div class="dgrid stars" id="sg"></div><div class="sans" id="sc" style="font-size:.9rem;color:var(--mut)"></div></div>
 </section>
 
 <section id="lailatulqadar">
@@ -244,6 +307,53 @@ document.getElementById("r2").textContent=(pg/5).toFixed(1);
 document.getElementById("r3").textContent=n.toFixed(0);
 document.getElementById("r4").textContent=Math.round(pg*2)}
 kh.oninput=calc;calc();
+
+function fx(a,b){return a-b*Math.floor(a/b)}
+function pt(lat,lng,tz,y,m,d){var R=Math.PI/180,D=Date.UTC(y,m,d,12)/864e5+2440587.5-2451545,g=(357.529+.98560028*D)*R,q=280.459+.98564736*D,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*D)*R,RA=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15,dec=Math.asin(Math.sin(e)*Math.sin(L)),eq=fx(q/15,24)-fx(RA,24);eq=eq>12?eq-24:eq<-12?eq+24:eq;
+var nn=12+tz-lng/15-eq,la=lat*R;
+function ang(a){var c=(-Math.sin(a*R)-Math.sin(dec)*Math.sin(la))/(Math.cos(dec)*Math.cos(la));return Math.acos(Math.max(-1,Math.min(1,c)))/R/15}
+var sb=nn-ang(20),tr=nn-ang(.833),as=nn+ang(-Math.atan(1/(1+Math.tan(Math.abs(la-dec))))/R),mg=nn+ang(.833),is=nn+ang(18),k=2/60;
+return [sb+k-10/60,sb+k,tr-k,nn+k,as+k,mg+k,is+k]}
+function hm(h){var t=Math.round(fx(h,24)*60);return p(Math.floor(t/60)%24)+":"+p(t%60)}
+var CT="Jakarta,-6.2088,106.8456,7;Bogor,-6.595,106.8166,7;Bandung,-6.9175,107.6191,7;Cianjur,-6.82,107.1425,7;Tasikmalaya,-7.3274,108.2207,7;Ciamis,-7.326,108.353,7;Cirebon,-6.732,108.5523,7;Semarang,-6.9667,110.4167,7;Yogyakarta,-7.7956,110.3695,7;Surabaya,-7.2575,112.7521,7;Malang,-7.9666,112.6326,7;Banda Aceh,5.5483,95.3238,7;Medan,3.5952,98.6722,7;Padang,-0.9471,100.4172,7;Palembang,-2.9761,104.7754,7;Bandar Lampung,-5.45,105.2667,7;Pontianak,-0.0263,109.3425,7;Banjarmasin,-3.3186,114.5944,8;Denpasar,-8.6705,115.2126,8;Makassar,-5.1477,119.4327,8;Manado,1.4748,124.8421,8;Ambon,-3.6954,128.1814,9;Jayapura,-2.5337,140.7181,9".split(";").map(function(s){var a=s.split(",");return{n:a[0],la:+a[1],lo:+a[2],tz:+a[3]}});
+var cs=document.getElementById("city"),jt=document.getElementById("jt");
+CT.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.n+" ("+(c.tz==7?"WIB":c.tz==8?"WITA":"WIT")+")";cs.appendChild(o)});
+var sc0=ls("rm-city");cs.value=sc0&&CT[+sc0]?sc0:"0";
+function jad(){var c=CT[+cs.value],td=Math.floor((Date.now()+252e5)/864e5),h="<tr><th>Hari</th><th>Tanggal</th><th>Imsak</th><th>Subuh</th><th>Terbit</th><th>Dzuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr>";
+for(var i=0;i<30;i++){var dt=Date.UTC(2027,1,8+i),t=pt(c.la,c.lo,c.tz,2027,1,8+i);
+h+="<tr"+(Math.floor(dt/864e5)===td?" class=\"today\"":"")+"><td>"+(i+1)+"</td><td>"+new Date(dt).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})+"</td>"+t.map(function(x){return"<td>"+hm(x)+"</td>"}).join("")+"</tr>"}
+jt.innerHTML=h}
+cs.onchange=function(){ls("rm-city",cs.value);jad()};jad();
+
+var AM=["Puasa penuh","Shalat 5 waktu berjamaah","Tarawih / qiyam","Tilawah sesuai target","Shalat Dhuha","Dzikir pagi dan petang","Sedekah","Menjaga lisan dari ghibah dan sia-sia"],ta={},dg=document.getElementById("dg"),dl=document.getElementById("dl");
+try{ta=JSON.parse(ls("rm-trk")||"{}")||{}}catch(e){ta={}}
+var rd=Math.floor((Date.now()+252e5)/864e5)-Math.floor(Date.UTC(2027,1,8)/864e5)+1,sd=Math.max(1,Math.min(30,rd));
+function full(d){return AM.every(function(_,i){return ta[d+"_"+i]})}
+function trk(){dg.innerHTML="";var tot=0;
+for(var d=1;d<=30;d++)(function(d){var b=document.createElement("button");b.textContent=d;b.className=(full(d)?"done ":"")+(d===sd?"on":"");b.onclick=function(){sd=d;trk()};dg.appendChild(b)})(d);
+document.getElementById("dh").textContent="Amalan hari ke-"+sd;dl.innerHTML="";
+AM.forEach(function(t,i){var l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span");c.type="checkbox";c.checked=!!ta[sd+"_"+i];s.textContent=t;c.onchange=function(){ta[sd+"_"+i]=c.checked;ls("rm-trk",JSON.stringify(ta));trk()};l.appendChild(c);l.appendChild(s);dl.appendChild(l)});
+var n=0;for(var d=1;d<=30;d++)AM.forEach(function(_,i){if(ta[d+"_"+i])n++});
+document.getElementById("dpb").style.width=Math.round(n/(30*AM.length)*100)+"%";
+document.getElementById("dpt").textContent=n+" dari "+30*AM.length+" amalan tercapai ("+Object.keys(ta).length*0+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30].filter(full).length+" hari lengkap)"}
+trk();
+
+function rp(n){return "Rp "+Math.round(n).toLocaleString("id-ID")}
+function v(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}
+function zk(){var j=v("zj"),b=v("zb");document.getElementById("zf").innerHTML="Total beras: <b>"+(j*2.5)+" kg</b><br>Atau uang: <b>"+rp(j*2.5*b)+"</b>";
+var g=v("zg"),h=v("zh"),u=v("zu"),pn=v("zp"),o=document.getElementById("zm");
+if(!g){o.textContent="Isi harga emas per gram untuk menghitung nisab.";return}
+var ns=85*g,net=h-u,s="Nisab (85 gram emas): <b>"+rp(ns)+"</b><br>";
+s+=net>=ns?"Zakat maal (2,5%, bila sudah haul): <b>"+rp(net*.025)+"</b><br>":"Harta bersih "+rp(net)+" belum mencapai nisab, belum wajib zakat maal.<br>";
+s+=pn*12>=ns?"Zakat penghasilan per bulan (2,5%): <b>"+rp(pn*.025)+"</b>":"Penghasilan setahun belum mencapai nisab.";o.innerHTML=s}
+["zj","zb","zg","zh","zu","zp"].forEach(function(i){document.getElementById(i).oninput=zk});zk();
+
+var kn=document.getElementById("kn"),sg=document.getElementById("sg"),ks={n:"",s:{}};
+try{ks=JSON.parse(ls("rm-star")||"null")||ks}catch(e){}
+kn.value=ks.n||"";
+function stars(){sg.innerHTML="";var c=0;for(var d=1;d<=30;d++)(function(d){var b=document.createElement("button"),on=!!ks.s[d];if(on)c++;b.textContent="⭐";b.title="Hari "+d;b.className=on?"":"off";b.onclick=function(){ks.s[d]=!ks.s[d];ls("rm-star",JSON.stringify(ks));stars()};sg.appendChild(b)})(d);
+document.getElementById("sc").textContent=(ks.n||"Si kecil")+": "+c+" bintang dari 30 hari. "+(c>=30?"Masya Allah, tamat sebulan penuh!":"Terus semangat!")}
+kn.oninput=function(){ks.n=kn.value;ls("rm-star",JSON.stringify(ks));stars()};stars();
 
 var nt=document.getElementById("nt");var sv=ls("rm-note");if(sv)nt.value=sv;
 document.getElementById("sv").onclick=function(){ls("rm-note",nt.value);document.getElementById("ok").textContent="Tersimpan. Semoga Allah mudahkan."};
