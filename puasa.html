@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menyambut Ramadhan 1448 H / 2027 M — Persiapan & Perencana Ibadah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri (for Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE7D6',
+                            300: '#E2D3B5',
+                        },
+                        emerald: {
+                            850: '#0A362C',
+                            900: '#062820',
+                            950: '#031A14',
+                        },
+                        gold: {
+                            400: '#E5B95C',
+                            500: '#D4A338',
+                            600: '#B58420',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle Islamic geometric background pattern */
+        .bg-islamic-pattern {
+            background-color: #062820;
+            background-image: radial-gradient(rgba(212, 163, 56, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 163, 56, 0.08) 1px, #062820 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        
+        /* Custom Checkbox Animation */
+        .custom-checkbox:checked + div {
+            background-color: #059669;
+            border-color: #059669;
+        }
+        .custom-checkbox:checked + div svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 antialiased selection:bg-emerald-800 selection:text-cream-50">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="moon-star" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg text-emerald-950 tracking-tight block leading-none">Ramadhan <span class="text-gold-600">1448 H</span></span>
+                        <span class="text-xs text-slate-500 font-medium">Menuju 2027 M • Bekal Taqwa</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#keutamaan" class="hover:text-emerald-800 transition-colors">Keutamaan</a>
+                    <a href="#persiapan" class="hover:text-emerald-800 transition-colors">Checklist Persiapan</a>
+                    <a href="#planner" class="hover:text-emerald-800 transition-colors">Target Ibadah</a>
+                    <a href="#lailatul-qadar" class="hover:text-emerald-800 transition-colors">Misi Lailatul Qadar</a>
+                </nav>
+
+                <!-- Readiness Pill & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#persiapan" class="hidden sm:flex items-center gap-2 bg-emerald-900/10 hover:bg-emerald-900/15 text-emerald-900 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors border border-emerald-900/15">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                        <span>Kesiapan: <span id="nav-progress-text">0%</span></span>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-cream-200 transition-colors" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#keutamaan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cream-200">Keutamaan Ramadhan</a>
+            <a href="#persiapan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cream-200">Checklist Persiapan Diri</a>
+            <a href="#planner" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cream-200">Target Khatam & Mutaba'ah</a>
+            <a href="#lailatul-qadar" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cream-200">Misi Lailatul Qadar</a>
+            <div class="pt-2 px-4 flex items-center justify-between text-xs font-bold text-emerald-900">
+                <span>Progres Kesiapan Pribadi:</span>
+                <span id="mobile-progress-text" class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION & LIVE COUNTDOWN -->
+    <section class="relative bg-islamic-pattern text-cream-50 overflow-hidden pt-12 pb-20 md:py-24">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Arabic Calligraphic Greeting -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-gold-400 text-xs sm:text-sm font-medium mb-6">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Persiapkan Hati, Ilmu, & Raga Sebelum Tamu Agung Tiba</span>
+            </div>
+
+            <p class="font-arabic text-2xl sm:text-3xl md:text-4xl text-gold-400 mb-3 leading-relaxed" dir="rtl">
+                اَللَّهُمَّ بَارِكْ لَنَا فِي رَجَبَ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ
+            </p>
+            <p class="text-xs sm:text-sm text-cream-200/80 italic max-w-xl mx-auto mb-8">
+                "Ya Allah, berkahilah kami di bulan Rajab dan Sya'ban, serta sampaikanlah umur kami hingga bertemu bulan Ramadhan."
+            </p>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5 leading-tight">
+                Menyambut Bulan Suci <br class="hidden sm:inline" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-200 to-gold-500">
+                    Ramadhan 1448 H / 2027 M
+                </span>
+            </h1>
+
+            <p class="text-cream-100/85 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                Jadikan Ramadhan tahun ini sebagai titik balik terbaik dalam hidup. Rencanakan persiapan diri secara menyeluruh untuk meraih ampunan Allah dan kemuliaan malam Lailatul Qadar.
+            </p>
+
+            <!-- Live Countdown Timer Box -->
+            <div class="max-w-3xl mx-auto glass-card rounded-3xl p-6 sm:p-8 shadow-2xl mb-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pb-5 mb-6 border-b border-white/10 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 text-cream-100">
+                        <i data-lucide="calendar-clock" class="w-4 h-4 text-gold-400"></i>
+                        <span>Hitung Mundur Menuju <strong>1 Ramadhan 1448 H</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="target-date-display" class="text-gold-400 font-semibold">Perkiraan: 8 Februari 2027</span>
+                        <button onclick="toggleDateModal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors flex items-center gap-1" title="Sesuaikan tanggal awal Ramadhan">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                            <span>Ubah Tanggal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Countdown Numbers Grid -->
+                <div id="countdown-grid" class="grid grid-cols-4 gap-3 sm:gap-6">
+                    <div class="bg-emerald-950/70 border border-gold-500/25 rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-days" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tabular-nums tracking-tight">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-gold-400 font-semibold mt-1.5">Hari</span>
+                    </div>
+                    <div class="bg-emerald-950/70 border border-gold-500/25 rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-hours" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tabular-nums tracking-tight">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-gold-400 font-semibold mt-1.5">Jam</span>
+                    </div>
+                    <div class="bg-emerald-950/70 border border-gold-500/25 rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-minutes" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tabular-nums tracking-tight">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-gold-400 font-semibold mt-1.5">Menit</span>
+                    </div>
+                    <div class="bg-emerald-950/70 border border-gold-500/25 rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="cd-seconds" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gold-400 tabular-nums tracking-tight">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-cream-200 font-semibold mt-1.5">Detik</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Status Message -->
+                <p id="countdown-status-msg" class="mt-5 text-xs sm:text-sm text-cream-200/90 font-medium">
+                    Waktu terus berjalan. Setiap detik adalah kesempatan berharga untuk menyiapkan bekal terbaik.
+                </p>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#persiapan" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-amber-300 text-emerald-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="check-square" class="w-5 h-5"></i>
+                    <span>Mulai Checklist Persiapan Diri</span>
+                </a>
+                <a href="#planner" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glass-card hover:bg-white/15 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-gold-400"></i>
+                    <span>Rancang Target Khatam & Ibadah</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Adjusting Target Ramadhan Date -->
+    <div id="date-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-cream-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-emerald-950 flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-5 h-5 text-gold-600"></i>
+                    <span>Sesuaikan Perkiraan 1 Ramadhan</span>
+                </h3>
+                <button onclick="toggleDateModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Penetapan awal Ramadhan 1448 H menunggu hasil rukyatul hilal dan sidang itsbat. Secara astronomis (hisab), 1 Ramadhan 1448 H diperkirakan jatuh pada <strong>8 atau 9 Februari 2027</strong>.
+            </p>
+            <div class="space-y-4">
+                <div>
+                    <label for="custom-ramadhan-date" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pilih Tanggal Target</label>
+                    <input type="date" id="custom-ramadhan-date" value="2027-02-08" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none text-slate-800 font-semibold">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setPresetDate('2027-02-08')" class="text-xs px-3 py-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-emerald-900 font-semibold border border-cream-300">8 Feb 2027 (Default)</button>
+                    <button type="button" onclick="setPresetDate('2027-02-09')" class="text-xs px-3 py-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-emerald-900 font-semibold border border-cream-300">9 Feb 2027</button>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="toggleDateModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="button" onclick="saveCustomDate()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-900 hover:bg-emerald-800 text-white shadow-md">Simpan Tanggal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Motivational Quote Banner -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xl shadow-emerald-950/5 border border-cream-200 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-gold-600 shrink-0">
+                    <i data-lucide="quote" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600 block mb-0.5">Pengingat Salafus Shalih</span>
+                    <p id="salaf-quote-text" class="text-sm sm:text-base font-medium text-slate-800">
+                        "Bulan Rajab adalah bulan menanam, bulan Sya'ban adalah bulan menyiram, dan bulan Ramadhan adalah bulan memanen hasil tanaman." — Abu Bakr Al-Warraq
+                    </p>
+                </div>
+            </div>
+            <button onclick="nextQuote()" class="shrink-0 px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-emerald-900 text-xs font-bold transition-colors flex items-center gap-1.5 self-end md:self-center">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Hikmah Lainnya</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. KEUTAMAAN BULAN SUCI RAMADHAN -->
+    <section id="keutamaan" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3">
+                Mengapa Kita Harus Rindu & Bersiap?
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 tracking-tight mb-4">
+                5 Kemuliaan Utama Bulan Suci Ramadhan
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Mengingat kembali agungnya keutamaan Ramadhan akan menyalakan api semangat di dalam dada, sehingga kita tidak menyambutnya dengan biasa-biasa saja.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center mb-5 shadow-md">
+                        <i data-lucide="door-open" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-2.5">Pintu Surga Dibuka, Setan Dibelenggu</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Atmosfer kebaikan dibuka seluas-luasnya oleh Allah SWT. Pintu-pintu neraka ditutup rapat, dan para pembesar setan dibelenggu sehingga hamba lebih mudah beramal shalih.
+                    </p>
+                </div>
+                <div class="bg-cream-100/80 rounded-2xl p-4 border border-cream-200">
+                    <p class="text-xs font-semibold text-emerald-900 mb-1">Dalil Shahih:</p>
+                    <p class="text-xs text-slate-700 italic leading-relaxed">
+                        "Apabila Ramadhan tiba, pintu-pintu surga dibuka, pintu-pintu neraka ditutup, dan setan-setan dibelenggu." (HR. Bukhari no. 1899 & Muslim no. 1079)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center mb-5 shadow-md">
+                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-2.5">Syahrul Qur'an (Bulan Al-Qur'an)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Ramadhan adalah bulan diturunkannya Al-Qur'an sebagai petunjuk bagi manusia dan pembeda antara yang haq dan bathil. Interaksi terbaik dengan Al-Qur'an terjadi di bulan ini.
+                    </p>
+                </div>
+                <div class="bg-cream-100/80 rounded-2xl p-4 border border-cream-200">
+                    <p class="text-xs font-semibold text-emerald-900 mb-1">Dalil Al-Qur'an:</p>
+                    <p class="text-xs text-slate-700 italic leading-relaxed">
+                        "Bulan Ramadhan adalah (bulan) yang di dalamnya diturunkan Al-Qur'an, sebagai petunjuk bagi manusia dan penjelasan-penjelasan..." (QS. Al-Baqarah: 185)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center mb-5 shadow-md">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-2.5">Ampunan Dosa-Dosa Terdahulu</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Siapa pun yang berpuasa dan menghidupkan malam Ramadhan dengan penuh keimanan serta mengharap pahala semata-mata dari Allah, dosa-dosanya yang telah lalu akan diampuni.
+                    </p>
+                </div>
+                <div class="bg-cream-100/80 rounded-2xl p-4 border border-cream-200">
+                    <p class="text-xs font-semibold text-emerald-900 mb-1">Dalil Shahih:</p>
+                    <p class="text-xs text-slate-700 italic leading-relaxed">
+                        "Barangsiapa berpuasa Ramadhan atas dasar iman dan mengharap pahala dari Allah, maka dosanya yang telah lalu akan diampuni." (HR. Bukhari no. 38 & Muslim no. 760)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center mb-5 shadow-md">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-2.5">Pelipatgandaan Pahala Tanpa Batas</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Setiap amal kebaikan anak Adam dilipatgandakan 10 hingga 700 kali lipat, kecuali ibadah puasa yang langsung Allah sendiri yang membalasnya dengan ganjaran istimewa.
+                    </p>
+                </div>
+                <div class="bg-cream-100/80 rounded-2xl p-4 border border-cream-200">
+                    <p class="text-xs font-semibold text-emerald-900 mb-1">Hadits Qudsi:</p>
+                    <p class="text-xs text-slate-700 italic leading-relaxed">
+                        "Allah berfirman: 'Setiap amal anak Adam adalah untuknya kecuali puasa, sesungguhnya puasa itu untuk-Ku dan Aku sendiri yang akan membalasnya.'" (HR. Bukhari & Muslim)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 5 (Highlighted Lailatul Qadar) -->
+            <div class="md:col-span-2 bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-850 text-white rounded-3xl p-7 sm:p-8 border border-gold-500/30 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-48 h-48 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-gold-500 text-emerald-950 flex items-center justify-center shadow-md">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-400 text-xs font-bold">
+                            Puncak Kemuliaan Ramadhan
+                        </span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2.5">Malam Lailatul Qadar: Lebih Baik dari 1000 Bulan</h3>
+                    <p class="text-cream-100/85 text-sm sm:text-base leading-relaxed mb-5">
+                        Di dalam Ramadhan terdapat satu malam yang nilai ibadahnya melampaui 1000 bulan (lebih dari 83 tahun usia manusia). Pada malam itu para malaikat dan Jibril turun membawa keberkahan dan ketetapan takdir hingga terbit fajar.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-semibold text-gold-400 mb-1">QS. Al-Qadr: 3 & Hadits Shahih:</p>
+                        <p class="text-xs text-cream-100 italic leading-relaxed">
+                            "Malam kemuliaan itu lebih baik dari seribu bulan." — "Barangsiapa menghidupkan Lailatul Qadar karena iman dan mengharap pahala, diampuni dosanya yang telah lalu." (HR. Bukhari)
+                        </p>
+                    </div>
+                    <a href="#lailatul-qadar" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs font-bold transition-colors text-center">
+                        Lihat Strategi Meraihnya →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MODUL PERSIAPAN DIRI PRIBADI (INTERACTIVE CHECKLIST + LOCALSTORAGE) -->
+    <section id="persiapan" class="py-16 sm:py-24 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Overall Progress Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/15 text-gold-600 text-xs font-bold uppercase tracking-wider mb-3">
+                        Bekal Sebelum Masuk Garis Start
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 tracking-tight mb-3">
+                        Checklist Persiapan Diri Menyeluruh
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Tandai setiap poin persiapan yang sudah Anda selesaikan. Progres Anda otomatis tersimpan di perangkat ini.
+                    </p>
+                </div>
+
+                <!-- Overall Readiness Card -->
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm w-full lg:w-96 shrink-0">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Kesiapan Pribadi</span>
+                        <span id="overall-percentage" class="text-xl font-extrabold text-emerald-800">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden mb-2">
+                        <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-emerald-800 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-slate-500">
+                        <span><strong id="completed-count" class="text-slate-800">0</strong> dari <strong id="total-count" class="text-slate-800">16</strong> target siap</span>
+                        <button onclick="resetChecklist()" class="text-rose-600 hover:underline font-medium">Reset Checklist</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Pillars Grid -->
+            <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Populated dynamically via JS for clean state & localStorage persistence -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PERENCANA TARGET IBADAH & MUTABA'AH YAUMIYAH -->
+    <section id="planner" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3">
+                Blueprint Ramadhan Produktif
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 tracking-tight mb-4">
+                Perencana Target Ibadah & Khatam Qur'an
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+                Amal yang terukur akan lebih mudah dijaga keistiqamahannya. Atur target khatam dan komitmen harian Anda sejak sekarang.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Column: Kalkulator Target Khatam Al-Qur'an (5 Cols) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-lg shadow-emerald-950/5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-emerald-950">Kalkulator Khatam Al-Qur'an</h3>
+                        <p class="text-xs text-slate-500">Mushaf Standar Madinah (604 Halaman / 30 Juz)</p>
+                    </div>
+                </div>
+
+                <!-- Target Selector Buttons -->
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Target Khatam (30 Hari)</label>
+                <div class="grid grid-cols-3 gap-2.5 mb-6">
+                    <button type="button" onclick="setKhatamTarget(1)" id="khatam-btn-1" class="khatam-btn py-3 px-3 rounded-2xl border-2 border-emerald-800 bg-emerald-900 text-white font-bold text-sm transition-all">
+                        1x Khatam
+                    </button>
+                    <button type="button" onclick="setKhatamTarget(2)" id="khatam-btn-2" class="khatam-btn py-3 px-3 rounded-2xl border-2 border-cream-200 bg-cream-50 text-slate-700 hover:border-emerald-700 font-bold text-sm transition-all">
+                        2x Khatam
+                    </button>
+                    <button type="button" onclick="setKhatamTarget(3)" id="khatam-btn-3" class="khatam-btn py-3 px-3 rounded-2xl border-2 border-cream-200 bg-cream-50 text-slate-700 hover:border-emerald-700 font-bold text-sm transition-all">
+                        3x Khatam
+                    </button>
+                </div>
+
+                <!-- Custom Khatam Input -->
+                <div class="mb-6">
+                    <label for="custom-khatam-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Atau masukkan target khusus (kali khatam):</label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="custom-khatam-input" min="1" max="10" value="1" onchange="setKhatamTarget(this.value)" class="w-24 px-3.5 py-2 rounded-xl border border-slate-200 font-bold text-emerald-950 focus:border-emerald-700 outline-none">
+                        <span class="text-xs text-slate-500">kali khatam dalam 30 hari</span>
+                    </div>
+                </div>
+
+                <!-- Calculation Result Card -->
+                <div class="bg-gradient-to-br from-cream-100 to-cream-50 rounded-2xl p-5 border border-cream-300 space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-cream-300/70">
+                        <span class="text-xs font-semibold text-slate-600">Target Harian</span>
+                        <span id="khatam-daily-juz" class="text-sm font-extrabold text-emerald-900 bg-emerald-900/10 px-3 py-1 rounded-full">1 Juz / Hari (± 20 Halaman)</span>
+                    </div>
+                    
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600 block mb-2">Rincian Praktis Setiap Shalat Fardhu:</span>
+                        <div class="grid grid-cols-5 gap-1.5 text-center">
+                            <div class="bg-white rounded-xl p-2 border border-cream-200">
+                                <span class="block text-[10px] font-bold text-slate-400">Subuh</span>
+                                <span id="page-subuh" class="text-sm font-extrabold text-emerald-900">4 hal</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2 border border-cream-200">
+                                <span class="block text-[10px] font-bold text-slate-400">Dzuhur</span>
+                                <span id="page-dzuhur" class="text-sm font-extrabold text-emerald-900">4 hal</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2 border border-cream-200">
+                                <span class="block text-[10px] font-bold text-slate-400">Ashar</span>
+                                <span id="page-ashar" class="text-sm font-extrabold text-emerald-900">4 hal</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2 border border-cream-200">
+                                <span class="block text-[10px] font-bold text-slate-400">Maghrib</span>
+                                <span id="page-maghrib" class="text-sm font-extrabold text-emerald-900">4 hal</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2 border border-cream-200">
+                                <span class="block text-[10px] font-bold text-slate-400">Isya</span>
+                                <span id="page-isya" class="text-sm font-extrabold text-emerald-900">4 hal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="khatam-tip" class="text-xs text-slate-600 leading-relaxed pt-1">
+                        💡 <strong>Tips:</strong> Baca 2 halaman sebelum adzan/iqamah dan 2 halaman setelah shalat fardhu. Sangat ringan dan tidak terasa berat!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Rencana Komitmen Mutaba'ah Yaumiyah (7 Cols) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-lg shadow-emerald-950/5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gold-500/20 text-gold-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="list-checks" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-emerald-950">Komitmen Mutaba'ah Yaumiyah</h3>
+                            <p class="text-xs text-slate-500">Pilih target ibadah harian yang akan Anda rutinkan selama Ramadhan</p>
+                        </div>
+                    </div>
+                    <span id="mutabaah-badge" class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        0 Target Dipilih
+                    </span>
+                </div>
+
+                <!-- Interactive Daily Commitments Grid -->
+                <div id="mutabaah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Personal Intention / Niat Box -->
+                <div class="bg-cream-50 rounded-2xl p-4 sm:p-5 border border-cream-200">
+                    <label for="personal-dua-input" class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">
+                        Catatan Niat Utama & Doa Spesifik Ramadhan 1448 H
+                    </label>
+                    <textarea id="personal-dua-input" rows="2" placeholder="Contoh: Ya Allah, ampuni dosa kedua orang tuaku, istiqamahkan aku menjaga shalat berjamaah, dan pertemukan aku dengan Lailatul Qadar..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 outline-none text-sm text-slate-800 resize-none"></textarea>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="text-[11px] text-slate-500">Tersimpan otomatis di browser Anda</span>
+                        <button type="button" onclick="copyBlueprintSummary()" class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin Rencana Ibadah</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MISI MERAIH MALAM LAILATUL QADAR (10 MALAM TERAKHIR) -->
+    <section id="lailatul-qadar" class="py-16 sm:py-24 bg-islamic-pattern text-cream-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-card text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                    <span>Strategi 10 Malam Terakhir</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+                    Misi Puncak: Menjemput <span class="text-gold-400">Lailatul Qadar</span>
+                </h2>
+                <p class="text-cream-100/80 text-sm sm:text-base leading-relaxed">
+                    Rasulullah ﷺ mengencangkan ikat pinggangnya, menghidupkan malamnya, dan membangunkan keluarganya pada 10 malam terakhir Ramadhan. Jangan sampai energi kita habis di awal dan melemah di garis finis.
+                </p>
+            </div>
+
+            <!-- Featured Dua Lailatul Qadar Card -->
+            <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 mb-12 text-center border border-gold-500/30 shadow-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-400 block mb-3">
+                    Doa Utama Yang Diajarkan Rasulullah ﷺ Kepada Aisyah RA
+                </span>
+                <p class="font-arabic text-3xl sm:text-5xl text-white leading-loose mb-4" dir="rtl">
+                    اَللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي
+                </p>
+                <p class="text-gold-400 font-semibold text-sm sm:text-base italic mb-2">
+                    "Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni"
+                </p>
+                <p class="text-cream-100/85 text-xs sm:text-sm max-w-xl mx-auto mb-5">
+                    Artinya: "Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai sifat pemaaf, maka maafkanlah segala kesalahanku." (HR. Tirmidzi no. 3513, Shahih)
+                </p>
+                <button onclick="copyDuaLailatulQadar()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gold-400 text-xs font-bold transition-colors border border-gold-400/20">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Salin Lafadz & Arti Doa</span>
+                </button>
+            </div>
+
+            <!-- 4 Strategic Pillars for Last 10 Nights -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass-card rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i data-lucide="tent" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">1. I'tikaf di Masjid</h3>
+                    <p class="text-xs sm:text-sm text-cream-100/80 leading-relaxed">
+                        Berdiam diri di masjid untuk memutus kesibukan duniawi dan fokus total bermunajat kepada Allah, meski hanya beberapa jam setiap malam jika belum mampu penuh.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i data-lucide="coins" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">2. Sedekah Setiap Malam</h3>
+                    <p class="text-xs sm:text-sm text-cream-100/80 leading-relaxed">
+                        Sisihkan infak terbaik setiap malam di 10 malam terakhir. Jika bertepatan dengan Lailatul Qadar, nilainya setara bersedekah selama lebih dari 83 tahun tanpa henti.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i data-lucide="moon" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">3. Qiyamul Lail Berjamaah</h3>
+                    <p class="text-xs sm:text-sm text-cream-100/80 leading-relaxed">
+                        Jaga shalat Tarawih dan Tahajud bersama imam hingga selesai, karena dicatat baginya pahala shalat semalam suntuk.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">4. Cuti & Atur Jadwal</h3>
+                    <p class="text-xs sm:text-sm text-cream-100/80 leading-relaxed">
+                        Rencanakan cuti kerja atau selesaikan urusan belanja kebutuhan hari raya sebelum memasuki malam ke-21 agar 10 malam terakhir steril dari hiruk-pikuk mal.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive 10 Last Nights Tracker Preview -->
+            <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-8 border border-white/15">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">Simulasi Target 10 Malam Terakhir (Malam 21 – 30)</h3>
+                        <p class="text-xs text-cream-200/75">Klik malam yang ingin Anda prioritaskan untuk I'tikaf / Qiyam penuh (Malam ganjil ditandai emas)</p>
+                    </div>
+                    <span id="nights-selected-count" class="text-xs font-bold text-gold-400 bg-gold-500/15 px-3 py-1 rounded-full self-start sm:self-center">
+                        5 Malam Ganjil Diprioritaskan
+                    </span>
+                </div>
+                <div id="last-nights-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2.5">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-950 text-cream-200/80 border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <div class="w-10 h-10 rounded-xl bg-emerald-900 border border-gold-500/30 flex items-center justify-center text-gold-400">
+                    <i data-lucide="moon-star" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white text-sm">Persiapan Ramadhan 1448 H / 2027 M</p>
+                    <p class="text-xs text-cream-200/60">Semoga Allah menyampaikan usia kita dan menerima seluruh amal ibadah kita.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs font-medium">
+                <a href="#keutamaan" class="hover:text-gold-400 transition-colors">Keutamaan</a>
+                <a href="#persiapan" class="hover:text-gold-400 transition-colors">Checklist Persiapan</a>
+                <a href="#planner" class="hover:text-gold-400 transition-colors">Kalkulator Khatam</a>
+                <a href="#lailatul-qadar" class="hover:text-gold-400 transition-colors">Lailatul Qadar</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // ==========================================
+        // 1. INITIALIZATION & DEFAULT STATE
+        // ==========================================
+        const STORAGE_KEYS = {
+            TARGET_DATE: 'ramadhan_1448h_target_date',
+            CHECKLIST: 'ramadhan_1448h_checklist',
+            KHATAM: 'ramadhan_1448h_khatam',
+            MUTABAAH: 'ramadhan_1448h_mutabaah',
+            PERSONAL_DUA: 'ramadhan_1448h_personal_dua',
+            LAST_NIGHTS: 'ramadhan_1448h_last_nights'
+        };
+
+        // Default estimated 1 Ramadhan 1448 H = 8 February 2027 (00:00:00 local time)
+        let targetDateStr = localStorage.getItem(STORAGE_KEYS.TARGET_DATE) || '2027-02-08';
+
+        // Checklist Data Structure (4 Pillars)
+        const checklistPillars = [
+            {
+                id: 'ruhiyah',
+                title: '1. Persiapan Ruhiyah & Iman',
+                subtitle: 'Membersihkan hati & memanaskan mesin ibadah',
+                icon: 'heart',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                items: [
+                    { id: 'r1', text: 'Taubat nasuha & memperbanyak istighfar setiap hari', detail: 'Menyesali dosa lalu & bertekad meninggalkannya sebelum Ramadhan.' },
+                    { id: 'r2', text: 'Melunasi seluruh hutang puasa (Qadha) tahun lalu', detail: 'Wajib diselesaikan sebelum masuk bulan Ramadhan berikutnya.' },
+                    { id: 'r3', text: 'Membiasakan puasa sunnah Senin-Kamis & Ayyamul Bidh di Sya\'ban', detail: 'Melatih fisik dan ruhani agar tidak kaget di awal Ramadhan.' },
+                    { id: 'r4', text: 'Menghidupkan tilawah Al-Qur\'an harian minimal 2–4 halaman', detail: 'Membangun keakraban dengan mushaf sebelum memasuki Syahrul Qur\'an.' }
+                ]
+            },
+            {
+                id: 'ilmu',
+                title: '2. Persiapan Ilmu & Fiqih',
+                subtitle: 'Beribadah di atas landasan ilmu yang shahih',
+                icon: 'book-marked',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                items: [
+                    { id: 'i1', text: 'Mengkaji ulang fiqih puasa (syarat, rukun, dan pembatal puasa)', detail: 'Agar puasa sah dan tidak rusak karena ketidaktahuan.' },
+                    { id: 'i2', text: 'Mempelajari sunnah-sunnah puasa (mengakhirkan sahur, menyegerakan berbuka)', detail: 'Meneladani tata cara puasa Rasulullah ﷺ secara utuh.' },
+                    { id: 'i3', text: 'Memahami aturan qiyamul lail (Tarawih), witir, dan adab i\'tikaf', detail: 'Mengoptimalkan kualitas shalat malam sepanjang bulan suci.' },
+                    { id: 'i4', text: 'Mempelajari ketentuan Zakat Fitrah, Zakat Mal, dan Fidyah', detail: 'Menunaikan kewajiban harta sesuai nishab dan waktu afdhalnya.' }
+                ]
+            },
+            {
+                id: 'fisik',
+                title: '3. Persiapan Fisik & Kesehatan',
+                subtitle: 'Menjaga stamina agar kuat beribadah siang & malam',
+                icon: 'activity',
+                badgeColor: 'bg-teal-100 text-teal-800',
+                items: [
+                    { id: 'f1', text: 'Mengurangi konsumsi kafein (kopi/teh) & gula secara bertahap', detail: 'Mencegah sakit kepala (caffeine withdrawal) di pekan pertama puasa.' },
+                    { id: 'f2', text: 'Mengatur ulang jam tidur lebih awal (biasakan bangun sebelum Subuh)', detail: 'Memudahkan bangun sahur dan shalat tahajud tanpa rasa kantuk berat.' },
+                    { id: 'f3', text: 'Menjaga hidrasi tubuh & pola makan bergizi seimbang', detail: 'Membiasakan minum air putih cukup dan mengurangi makanan ultra-proses.' },
+                    { id: 'f4', text: 'Rutin berolahraga ringan 20–30 menit untuk menjaga kebugaran', detail: 'Tubuh yang bugar membuat shalat Tarawih dan aktivitas harian tetap prima.' }
+                ]
+            },
+            {
+                id: 'finansial',
+                title: '4. Persiapan Finansial & Sosial',
+                subtitle: 'Melapangkan jalan sedekah & menyambung silaturahmi',
+                icon: 'hand-coins',
+                badgeColor: 'bg-yellow-100 text-yellow-800',
+                items: [
+                    { id: 's1', text: 'Menyiapkan pos anggaran khusus sedekah harian & buka puasa (ifthar)', detail: 'Siapkan dana sejak awal agar tinggal eksekusi saat Ramadhan tiba.' },
+                    { id: 's2', text: 'Menghitung kewajiban Zakat Mal & mengalokasikan Zakat Fitrah', detail: 'Membersihkan harta dan membahagiakan fakir miskin.' },
+                    { id: 's3', text: 'Menyelesaikan urusan belanja kebutuhan lebaran sebelum Ramadhan', detail: 'Agar waktu di bulan Ramadhan tidak tersita di pusat perbelanjaan.' },
+                    { id: 's4', text: 'Meminta maaf kepada orang tua, pasangan, kerabat, dan sahabat', detail: 'Membersihkan hati dari dendam atau sengketa yang menghalangi ampunan.' }
+                ]
+            }
+        ];
+
+        // Daily Mutaba'ah Commitments
+        const mutabaahItems = [
+            { id: 'm1', label: 'Shalat Fardhu 5 Waktu Berjamaah di Awal Waktu', tag: 'Wajib Utama' },
+            { id: 'm2', label: 'Shalat Tarawih & Witir Penuh Bersama Imam', tag: 'Qiyam' },
+            { id: 'm3', label: 'Menjaga Shalat Rawatib (12 Rakaat Sehari Semalam)', tag: 'Sunnah' },
+            { id: 'm4', label: 'Sedekah Subuh Setiap Hari (Walau Nominal Kecil)', tag: 'Infak' },
+            { id: 'm5', label: 'Dzikir Pagi & Petang + Istighfar Minimal 100x', tag: 'Dzikir' },
+            { id: 'm6', label: 'Memberi Makan Orang Berbuka Puasa (Ifthar)', tag: 'Sosial' },
+            { id: 'm7', label: 'Puasa Sosmed / Mengurangi Screen Time Hiburan', tag: 'Tazkiyah' },
+            { id: 'm8', label: 'Shalat Dhuha Minimal 2–4 Rakaat Setiap Pagi', tag: 'Sunnah' }
+        ];
+
+        // Salaf Quotes Array
+        const salafQuotes = [
+            '"Bulan Rajab adalah bulan menanam, bulan Sya\'ban adalah bulan menyiram, dan bulan Ramadhan adalah bulan memanen hasil tanaman." — Abu Bakr Al-Warraq',
+            '"Para sahabat berdoa kepada Allah selama enam bulan agar dipertemukan dengan Ramadhan, lalu berdoa enam bulan berikutnya agar amal mereka diterima." — Mu\'alla bin Al-Fadhl',
+            '"Betapa banyak orang yang berpuasa namun tidak mendapatkan bagian dari puasanya kecuali rasa lapar dan dahaga." — Sabda Rasulullah ﷺ (HR. Ibnu Majah)',
+            '"Apabila engkau berpuasa, maka hendaklah pendengaranmu, penglihatanmu, dan lisanmu turut berpuasa dari dusta dan dosa." — Jabir bin Abdillah RA'
+        ];
+        let currentQuoteIndex = 0;
+
+        // Load saved states safely
+        let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKLIST) || '{}');
+        let mutabaahState = JSON.parse(localStorage.getItem(STORAGE_KEYS.MUTABAAH) || '{"m1":true,"m2":true,"m4":true}');
+        let lastNightsState = JSON.parse(localStorage.getItem(STORAGE_KEYS.LAST_NIGHTS) || '[21,23,25,27,29]');
+
+        // ==========================================
+        // 2. COUNTDOWN TIMER LOGIC
+        // ==========================================
+        function formatDateIndonesian(dateString) {
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const [year, month, day] = dateString.split('-').map(Number);
+            return `${day} ${months[month - 1]} ${year}`;
+        }
+
+        function updateCountdown() {
+            const [year, month, day] = targetDateStr.split('-').map(Number);
+            const targetTime = new Date(year, month - 1, day, 0, 0, 0).getTime();
+            const now = new Date().getTime();
+            const diff = targetTime - now;
+
+            document.getElementById('target-date-display').textContent = `Perkiraan: ${formatDateIndonesian(targetDateStr)}`;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                document.getElementById('countdown-status-msg').innerHTML =
+                    '<span class="text-gold-400 font-bold">Marhaban Ya Ramadhan 1448 H!</span> Bulan suci telah tiba. Mari maksimalkan setiap detiknya untuk meraih ridha Allah.';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+
+            document.getElementById('countdown-status-msg').innerHTML =
+                `Tinggal <strong class="text-gold-400">${days} hari lagi</strong> menuju bulan penuh ampunan. Sudah sejauh mana persiapan diri kita?`;
+        }
+
+        function toggleDateModal() {
+            const modal = document.getElementById('date-modal');
+            const input = document.getElementById('custom-ramadhan-date');
+            input.value = targetDateStr;
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        function setPresetDate(dateVal) {
+            document.getElementById('custom-ramadhan-date').value = dateVal;
+        }
+
+        function saveCustomDate() {
+            const val = document.getElementById('custom-ramadhan-date').value;
+            if (!val) return;
+            targetDateStr = val;
+            localStorage.setItem(STORAGE_KEYS.TARGET_DATE, targetDateStr);
+            updateCountdown();
+            toggleDateModal();
+            showToast(`Tanggal target diperbarui ke ${formatDateIndonesian(targetDateStr)}`);
+        }
+
+        // ==========================================
+        // 3. INTERACTIVE CHECKLIST & PROGRESS
+        // ==========================================
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+
+            checklistPillars.forEach(pillar => {
+                const completedInPillar = pillar.items.filter(item => checkedState[item.id]).length;
+                const totalInPillar = pillar.items.length;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-sm flex flex-col justify-between';
+
+                let itemsHtml = pillar.items.map(item => {
+                    const isChecked = !!checkedState[item.id];
+                    return `
+                        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border ${isChecked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-cream-50/60 border-cream-200 hover:bg-cream-100/70'} cursor-pointer transition-all select-none">
+                            <input type="checkbox" class="custom-checkbox sr-only" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')">
+                            <div class="w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="block text-sm font-semibold ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'} transition-colors">${item.text}</span>
+                                <span class="block text-xs text-slate-500 mt-0.5 leading-relaxed">${item.detail}</span>
+                            </div>
+                        </label>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="${pillar.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-emerald-950">${pillar.title}</h3>
+                                    <p class="text-xs text-slate-500">${pillar.subtitle}</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${pillar.badgeColor} shrink-0">
+                                ${completedInPillar}/${totalInPillar}
+                            </span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            lucide.createIcons();
+            updateChecklistProgress();
+        }
+
+        function toggleChecklistItem(itemId) {
+            checkedState[itemId] = !checkedState[itemId];
+            localStorage.setItem(STORAGE_KEYS.CHECKLIST, JSON.stringify(checkedState));
+            renderChecklist();
+        }
+
+        function updateChecklistProgress() {
+            const allItems = checklistPillars.flatMap(p => p.items);
+            const total = allItems.length;
+            const completed = allItems.filter(i => checkedState[i.id]).length;
+            const percentage = Math.round((completed / total) * 100);
+
+            document.getElementById('overall-percentage').textContent = `${percentage}%`;
+            document.getElementById('overall-progress-bar').style.width = `${percentage}%`;
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('total-count').textContent = total;
+            document.getElementById('nav-progress-text').textContent = `${percentage}%`;
+            document.getElementById('mobile-progress-text').textContent = `${percentage}%`;
+        }
+
+        function resetChecklist() {
+            checkedState = {};
+            localStorage.removeItem(STORAGE_KEYS.CHECKLIST);
+            renderChecklist();
+            showToast('Checklist persiapan diri telah di-reset.');
+        }
+
+        // ==========================================
+        // 4. KHATAM CALCULATOR & MUTABAAH PLANNER
+        // ==========================================
+        function setKhatamTarget(times) {
+            const count = Math.max(1, Math.min(10, parseInt(times) || 1));
+            localStorage.setItem(STORAGE_KEYS.KHATAM, count);
+            document.getElementById('custom-khatam-input').value = count;
+
+            // Update preset button active styling
+            [1, 2, 3].forEach(num => {
+                const btn = document.getElementById(`khatam-btn-${num}`);
+                if (num === count) {
+                    btn.className = 'khatam-btn py-3 px-3 rounded-2xl border-2 border-emerald-800 bg-emerald-900 text-white font-bold text-sm transition-all shadow-md';
+                } else {
+                    btn.className = 'khatam-btn py-3 px-3 rounded-2xl border-2 border-cream-200 bg-cream-50 text-slate-700 hover:border-emerald-700 font-bold text-sm transition-all';
+                }
+            });
+
+            // 604 pages total in standard Madinah Mushaf
+            const totalPages = 604 * count;
+            const pagesPerDay = Math.ceil(totalPages / 30);
+            const pagesPerPrayer = Math.ceil(pagesPerDay / 5);
+
+            document.getElementById('khatam-daily-juz').textContent = `${count} Juz / Hari (± ${pagesPerDay} Halaman)`;
+            ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'].forEach(prayer => {
+                document.getElementById(`page-${prayer}`).textContent = `${pagesPerPrayer} hal`;
+            });
+
+            const halfPrayer = Math.ceil(pagesPerPrayer / 2);
+            document.getElementById('khatam-tip').innerHTML =
+                `💡 <strong>Strategi Praktis:</strong> Baca <strong>${halfPrayer} halaman sebelum adzan/iqamah</strong> dan <strong>${pagesPerPrayer - halfPrayer} halaman setelah salam</strong> pada setiap shalat fardhu.`;
+        }
+
+        function renderMutabaah() {
+            const list = document.getElementById('mutabaah-list');
+            list.innerHTML = '';
+
+            mutabaahItems.forEach(item => {
+                const active = !!mutabaahState[item.id];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => toggleMutabaah(item.id);
+                btn.className = `text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
+                    active
+                        ? 'bg-emerald-900 text-white border-emerald-900 shadow-md'
+                        : 'bg-cream-50/70 text-slate-800 border-cream-200 hover:border-emerald-700'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="w-5 h-5 mt-0.5 rounded-full flex items-center justify-center shrink-0 ${
+                        active ? 'bg-gold-400 text-emerald-950' : 'border-2 border-slate-300 bg-white'
+                    }">
+                        ${active ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+                    </div>
+                    <div class="flex-1">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1 ${
+                            active ? 'bg-white/15 text-gold-400' : 'bg-cream-200 text-slate-600'
+                        }">${item.tag}</span>
+                        <span class="block text-xs sm:text-sm font-semibold leading-snug">${item.label}</span>
+                    </div>
+                `;
+                list.appendChild(btn);
+            });
+
+            const selectedCount = Object.values(mutabaahState).filter(Boolean).length;
+            document.getElementById('mutabaah-badge').textContent = `${selectedCount} Target Dipilih`;
+            lucide.createIcons();
+        }
+
+        function toggleMutabaah(id) {
+            mutabaahState[id] = !mutabaahState[id];
+            localStorage.setItem(STORAGE_KEYS.MUTABAAH, JSON.stringify(mutabaahState));
+            renderMutabaah();
+        }
+
+        // ==========================================
+        // 5. LAST 10 NIGHTS & UTILITIES
+        // ==========================================
+        function renderLastNights() {
+            const grid = document.getElementById('last-nights-grid');
+            grid.innerHTML = '';
+
+            for (let night = 21; night <= 30; night++) {
+                const isOdd = night % 2 === 1;
+                const isSelected = lastNightsState.includes(night);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => toggleLastNight(night);
+                btn.className = `py-3 px-2 rounded-2xl border text-center transition-all flex flex-col items-center justify-center ${
+                    isSelected
+                        ? 'bg-gold-500 text-emerald-950 border-gold-400 font-extrabold shadow-lg scale-105'
+                        : 'bg-white/5 text-cream-100 border-white/15 hover:bg-white/15'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="text-[10px] uppercase tracking-wider opacity-80">Malam</span>
+                    <span class="text-base sm:text-lg leading-tight">${night}</span>
+                    ${isOdd ? `<span class="text-[9px] mt-0.5 px-1.5 rounded-full ${isSelected ? 'bg-emerald-950 text-gold-400' : 'bg-gold-500/20 text-gold-400'}">Ganjil</span>` : '<span class="text-[9px] mt-0.5 opacity-50">Genap</span>'}
+                `;
+                grid.appendChild(btn);
+            }
+
+            document.getElementById('nights-selected-count').textContent = `${lastNightsState.length} Malam Diprioritaskan`;
+        }
+
+        function toggleLastNight(night) {
+            if (lastNightsState.includes(night)) {
+                lastNightsState = lastNightsState.filter(n => n !== night);
+            } else {
+                lastNightsState.push(night);
+                lastNightsState.sort((a, b) => a - b);
+            }
+            localStorage.setItem(STORAGE_KEYS.LAST_NIGHTS, JSON.stringify(lastNightsState));
+            renderLastNights();
+        }
+
+        function nextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % salafQuotes.length;
+            document.getElementById('salaf-quote-text').textContent = salafQuotes[currentQuoteIndex];
+        }
+
+        // Clipboard Helper (Using fallback execCommand for iframe compatibility)
+        function copyTextToClipboard(text, successMessage) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyDuaLailatulQadar() {
+            const duaText = `Doa Lailatul Qadar:\nاَللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\n"Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni"\nArtinya: Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai sifat pemaaf, maka maafkanlah aku. (HR. Tirmidzi)`;
+            copyTextToClipboard(duaText, 'Doa Lailatul Qadar berhasil disalin!');
+        }
+
+        function copyBlueprintSummary() {
+            const khatam = localStorage.getItem(STORAGE_KEYS.KHATAM) || 1;
+            const selectedMutabaah = mutabaahItems
+                .filter(i => mutabaahState[i.id])
+                .map(i => `✅ ${i.label}`)
+                .join('\n');
+            const personalDua = document.getElementById('personal-dua-input').value.trim();
+
+            const summary = `🌙 TARGET IBADAH RAMADHAN 1448 H / 2027 M\n\n📖 Target Khatam: ${khatam}x Khatam Al-Qur'an\n\n📋 Komitmen Mutaba'ah Harian:\n${selectedMutabaah || '- Belum dipilih'}\n\n🤲 Niat & Doa Utama:\n${personalDua || 'Meraih ampunan Allah & malam Lailatul Qadar'}`;
+            copyTextToClipboard(summary, 'Rencana ibadah berhasil disalin ke clipboard!');
+        }
+
+        // Custom Toast Notification (No alert() used)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-emerald-950 text-white border border-gold-500/40 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Personal Dua Auto-save
+        const duaInput = document.getElementById('personal-dua-input');
+        duaInput.value = localStorage.getItem(STORAGE_KEYS.PERSONAL_DUA) || '';
+        duaInput.addEventListener('input', (e) => {
+            localStorage.setItem(STORAGE_KEYS.PERSONAL_DUA, e.target.value);
+        });
+
+        // Boot App on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            renderChecklist();
+            setKhatamTarget(localStorage.getItem(STORAGE_KEYS.KHATAM) || 1);
+            renderMutabaah();
+            renderLastNights();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
